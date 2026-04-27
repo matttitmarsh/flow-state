@@ -1,2 +1,4 @@
-// Editor components will be added in APP-47 (Story: TipTap editor base setup).
-export {}
+export { Editor } from './Editor'
+export type { EditorProps } from './Editor'
+export { Toolbar } from './Toolbar'
+export type { ToolbarProps } from './Toolbar'
