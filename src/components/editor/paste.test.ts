@@ -1,0 +1,54 @@
+import { describe, it, expect, afterEach } from 'vitest'
+import { Editor } from '@tiptap/core'
+import StarterKit from '@tiptap/starter-kit'
+import { Markdown, type MarkdownStorage } from 'tiptap-markdown'
+import { BulletItemExtension } from '../../extensions/BulletItemExtension'
+
+function createEditor(): Editor {
+  return new Editor({
+    extensions: [
+      StarterKit.configure({ bulletList: { itemTypeName: 'bulletItem' } }),
+      BulletItemExtension,
+      Markdown,
+    ],
+    content: '',
+  })
+}
+
+function getMarkdown(editor: Editor): string {
+  return (editor.storage.markdown as MarkdownStorage).getMarkdown().trim()
+}
+
+describe('Paste handling — plain text content', () => {
+  let editor: Editor
+
+  afterEach(() => {
+    editor.destroy()
+  })
+
+  it('preserves a simple paragraph without mangling', () => {
+    editor = createEditor()
+    editor.commands.setContent('Hello world')
+    expect(getMarkdown(editor)).toBe('Hello world')
+  })
+
+  it('preserves multiline plain text as separate paragraphs', () => {
+    editor = createEditor()
+    editor.commands.setContent({
+      type: 'doc',
+      content: [
+        {
+          type: 'paragraph',
+          content: [{ type: 'text', text: 'First paragraph' }],
+        },
+        {
+          type: 'paragraph',
+          content: [{ type: 'text', text: 'Second paragraph' }],
+        },
+      ],
+    })
+    const md = getMarkdown(editor)
+    expect(md).toContain('First paragraph')
+    expect(md).toContain('Second paragraph')
+  })
+})
