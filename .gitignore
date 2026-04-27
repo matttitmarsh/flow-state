@@ -25,6 +25,7 @@ src/routeTree.gen.ts
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Test coverage
 coverage/
@@ -32,6 +33,20 @@ coverage/
 # Local AI tooling (not part of the project)
 .gemini/
 copilot-agents-main/
+
+# Supabase CLI local state
+supabase/.branches/
+supabase/.temp/
+
+# Playwright
+playwright-report/
+test-results/
+
+# Certificates
+*.pem
+
+# Misc local config
+*.local
 
 # Claude Code local settings (machine-specific permissions)
 .claude/settings.local.json
