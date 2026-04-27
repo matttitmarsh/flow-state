@@ -28,3 +28,10 @@ Thumbs.db
 
 # Test coverage
 coverage/
+
+# Local AI tooling (not part of the project)
+.gemini/
+copilot-agents-main/
+
+# Claude Code local settings (machine-specific permissions)
+.claude/settings.local.json
