@@ -9,6 +9,8 @@ function createTestEditor(): Editor {
     extensions: [
       StarterKit.configure({
         bulletList: { itemTypeName: 'bulletItem' },
+        listItem: false,
+        orderedList: false,
       }),
       BulletItemExtension,
       Markdown,

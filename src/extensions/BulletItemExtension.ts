@@ -20,9 +20,6 @@ export const BulletItemExtension = Node.create({
     return {
       markdown: {
         serialize: defaultMarkdownSerializer.nodes.list_item,
-        parse: {
-          // handled by markdown-it via the bulletList parent
-        },
       },
     }
   },

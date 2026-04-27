@@ -7,7 +7,7 @@ import { BulletItemExtension } from '../../extensions/BulletItemExtension'
 function createEditor(): Editor {
   return new Editor({
     extensions: [
-      StarterKit.configure({ bulletList: { itemTypeName: 'bulletItem' } }),
+      StarterKit.configure({ bulletList: { itemTypeName: 'bulletItem' }, listItem: false, orderedList: false }),
       BulletItemExtension,
       Markdown,
     ],
@@ -19,7 +19,7 @@ function getMarkdown(editor: Editor): string {
   return (editor.storage.markdown as MarkdownStorage).getMarkdown().trim()
 }
 
-describe('Paste handling — plain text content', () => {
+describe('Content round-trip — plain text', () => {
   let editor: Editor
 
   afterEach(() => {
@@ -30,6 +30,14 @@ describe('Paste handling — plain text content', () => {
     editor = createEditor()
     editor.commands.setContent('Hello world')
     expect(getMarkdown(editor)).toBe('Hello world')
+  })
+
+  it('serialises a bullet list to markdown list syntax', () => {
+    editor = createEditor()
+    editor.commands.setContent('- item one\n- item two')
+    const md = getMarkdown(editor)
+    expect(md).toContain('- item one')
+    expect(md).toContain('- item two')
   })
 
   it('preserves multiline plain text as separate paragraphs', () => {
